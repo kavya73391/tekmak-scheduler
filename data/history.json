@@ -1,0 +1,506 @@
+[
+  {
+    "week": 3,
+    "machine": "Task B",
+    "task": "VTC!",
+    "hours": 15,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-09-30 11:23:18.751181"
+  },
+  {
+    "week": 51,
+    "machine": "Task A",
+    "task": "VTC1",
+    "hours": 15,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-09-30 11:24:34.768164"
+  },
+  {
+    "week": 4,
+    "machine": "VTC1",
+    "task": "8'-300 body and AD-2Nos-16hrs",
+    "hours": 16,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-09-30 11:42:41.117376"
+  },
+  {
+    "week": 43,
+    "machine": "HMC1",
+    "task": "16*12-300 body-27nos-140hrs",
+    "hours": 120,
+    "days_assigned": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "timestamp": "2025-09-30 11:43:42.667523"
+  },
+  {
+    "week": 5,
+    "machine": "VTC2",
+    "task": "IBop Body-27Nos-70hrs",
+    "hours": 70,
+    "days_assigned": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "timestamp": "2025-09-30 11:52:58.822171"
+  },
+  {
+    "week": 9,
+    "machine": "VTC1",
+    "task": "8801 Bosy=40NOs-70hrs",
+    "hours": 70,
+    "days_assigned": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "timestamp": "2025-09-30 16:24:51.801142"
+  },
+  {
+    "week": 9,
+    "machine": "VTC1",
+    "task": "10'-600 AD 1,2,3-10hrs",
+    "hours": 70,
+    "days_assigned": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "timestamp": "2025-09-30 16:25:08.500962"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 120,
+    "days_assigned": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "timestamp": "2025-09-30 16:27:07.446310"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "8801 Bosy=40NOs-70hrs",
+    "hours": 70,
+    "days_assigned": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "timestamp": "2025-09-30 16:27:39.231315"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 55,
+    "days_assigned": [
+      "Monday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "timestamp": "2025-09-30 16:27:58.293761"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-02 20:17:49.847961"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-02 20:17:49.849758"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Wednesday"
+    ],
+    "timestamp": "2025-10-02 20:17:49.872402"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Thursday"
+    ],
+    "timestamp": "2025-10-02 20:17:49.890203"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Friday"
+    ],
+    "timestamp": "2025-10-02 20:17:49.907325"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Saturday"
+    ],
+    "timestamp": "2025-10-02 20:17:49.924988"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-02 20:35:41.650072"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-02 20:35:41.653064"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Wednesday"
+    ],
+    "timestamp": "2025-10-02 20:35:41.688071"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Thursday"
+    ],
+    "timestamp": "2025-10-02 20:35:41.709939"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Friday"
+    ],
+    "timestamp": "2025-10-02 20:35:41.729526"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Saturday"
+    ],
+    "timestamp": "2025-10-02 20:35:41.751075"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Choke Body-10Nos-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-02 20:35:56.380822"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-02 20:36:18.431117"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 10,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-02 20:36:18.471648"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-02 21:19:44.167523"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-02 21:19:44.169848"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Wednesday"
+    ],
+    "timestamp": "2025-10-02 21:19:44.191255"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Thursday"
+    ],
+    "timestamp": "2025-10-02 21:19:44.208751"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Friday"
+    ],
+    "timestamp": "2025-10-02 21:19:44.227177"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Saturday"
+    ],
+    "timestamp": "2025-10-02 21:19:44.245325"
+  },
+  {
+    "week": 1,
+    "machine": "HTC1",
+    "task": "2\"-integral body-20nos 450hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-02 21:20:12.427284"
+  },
+  {
+    "week": 1,
+    "machine": "HTC1",
+    "task": "2\"-integral body-20nos 450hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-02 21:20:12.452011"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-02 21:22:33.799314"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-02 21:22:33.802415"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Wednesday"
+    ],
+    "timestamp": "2025-10-02 21:22:33.820124"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Thursday"
+    ],
+    "timestamp": "2025-10-02 21:22:33.843402"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Friday"
+    ],
+    "timestamp": "2025-10-02 21:22:33.861023"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-02 21:22:43.680649"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "Goose Neck-ISI-8NO-20hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-02 21:22:43.697321"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "8'-150 Disc-1Nos-5hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-04 11:43:53.907117"
+  },
+  {
+    "week": 1,
+    "machine": "VTC1",
+    "task": "8'-150 Disc-1Nos-5hrs",
+    "hours": 10,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-04 11:43:53.912401"
+  },
+  {
+    "week": 1,
+    "machine": "VTC3",
+    "task": "4\"-150 top entry-1nos-10hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Monday"
+    ],
+    "timestamp": "2025-10-04 12:04:39.879467"
+  },
+  {
+    "week": 1,
+    "machine": "VTC3",
+    "task": "4\"-150 top entry-1nos-10hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Tuesday"
+    ],
+    "timestamp": "2025-10-04 12:04:39.897053"
+  },
+  {
+    "week": 1,
+    "machine": "VTC3",
+    "task": "4\"-150 top entry-1nos-10hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Wednesday"
+    ],
+    "timestamp": "2025-10-04 12:04:39.914460"
+  },
+  {
+    "week": 1,
+    "machine": "VTC3",
+    "task": "4\"-150 top entry-1nos-10hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Thursday"
+    ],
+    "timestamp": "2025-10-04 12:04:39.932814"
+  },
+  {
+    "week": 1,
+    "machine": "VTC3",
+    "task": "4\"-150 top entry-1nos-10hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Friday"
+    ],
+    "timestamp": "2025-10-04 12:04:39.950191"
+  },
+  {
+    "week": 1,
+    "machine": "VTC3",
+    "task": "4\"-150 top entry-1nos-10hrs",
+    "hours": 20,
+    "days_assigned": [
+      "Saturday"
+    ],
+    "timestamp": "2025-10-04 12:04:39.969309"
+  }
+]

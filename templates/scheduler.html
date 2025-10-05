@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tekmak Scheduler</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <style>
+        body { background: #f6f8fa; }
+        .header, .footer { background: #35424a; color: #fff; text-align: center; padding: 16px 0; }
+        .footer { position: fixed; bottom: 0; width: 100%; }
+        .profile-menu { position: absolute; top: 20px; right: 40px; z-index: 10; }
+        .profile-pic { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #35424a; background: #fff; }
+        .dropdown-menu-profile { min-width: 260px; right: 0; left: auto; }
+        .dropdown-menu-profile .dropdown-item { font-size: 1em; }
+        .profile-details { padding: 12px 16px; }
+        .profile-details .email { font-weight: bold; }
+        .profile-details .logout { color: #dc3545; cursor: pointer; }
+        .search-bar-top { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+        .search-bar-top input { border-radius: 20px; padding: 2px 12px; }
+        .search-bar-top button { border-radius: 20px; }
+        .table thead th { background: #35424a; color: #fff; }
+        .assigned-cell { background: #e3fcec; }
+        .progress { height: 20px; }
+        .machine-row { background: #f0f4f8; }
+        .btn-primary, .btn-success, .btn-info { border-radius: 20px; }
+        .form-select, .form-control { border-radius: 10px; }
+        .card { border-radius: 16px; }
+        .progress-bar { font-size: 0.9em; }
+        .week-box { display: flex; align-items: center; gap: 6px; }
+        .week-input { width: 48px; font-size: 0.9em; padding: 2px 4px; border-radius: 6px; border: 1px solid #ccc; }
+        .clear-task-btn { font-size: 0.7em; padding: 1px 6px; }
+        .date-label { font-size: 0.85em; color: #888; }
+        .cell-date { font-size: 0.85em; color: #888; margin-bottom: 2px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Tekmak Scheduler</h2>
+    </div>
+    <div class="profile-menu">
+        <div class="dropdown">
+            <img src="{{ url_for('static', filename='img/default_profile.png') }}" alt="Profile" class="profile-pic dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <ul class="dropdown-menu dropdown-menu-profile" aria-labelledby="profileDropdown">
+                <li>
+                    <div class="search-bar-top px-3 pt-2">
+                        <input type="number" min="1" max="53" class="form-control" id="search-week" placeholder="Search Week">
+                    </div>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li class="profile-details">
+                    <div class="email">{{ session.get('user_email', 'user@example.com') }}</div>
+                </li>
+                <li><a class="dropdown-item" href="#" id="history-link">History</a></li>
+                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><span class="dropdown-item logout" id="logout-btn">Logout</span></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container py-4" style="padding-bottom: 80px;">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">Assign Task</div>
+            <div class="card-body">
+                <form id="assign-task-form" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="machine" class="form-label">Machine</label>
+                        <select id="machine" name="machine" class="form-select" required>
+                            <option value="">-- Select Machine --</option>
+                            {% for machine in machines %}
+                                <option value="{{ machine }}">{{ machine }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="task" class="form-label">Task</label>
+                        <select id="task" name="task" class="form-select" required>
+                            <option value="">-- Select Task --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="hours" class="form-label">Hours</label>
+                        <input type="number" id="hours" name="hours" class="form-control" min="1" max="120" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-success w-100">Assign Task</button>
+                    </div>
+                </form>
+                <div id="suggestion-result" class="mt-2 text-success"></div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <h5 class="mb-3">Weekly Assignment Table</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center align-middle" id="week-assignment-table">
+                    <thead>
+                        <tr>
+                            <th class="bg-secondary text-white">Machine</th>
+                            <th class="bg-secondary text-white">Monday</th>
+                            <th class="bg-secondary text-white">Tuesday</th>
+                            <th class="bg-secondary text-white">Wednesday</th>
+                            <th class="bg-secondary text-white">Thursday</th>
+                            <th class="bg-secondary text-white">Friday</th>s
+                            <th class="bg-secondary text-white">Saturday</th>
+                            <th class="bg-secondary text-white"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for machine in machines %}
+                        <tr class="machine-row" data-machine="{{ machine }}">
+                            <td>
+                                <strong>{{ machine }}</strong>
+                            </td>
+                            {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+                            <td data-day="{{ day }}">
+                                <span class="cell-date" id="date-{{ machine }}-{{ day }}"></span>
+                            </td>
+                            {% endfor %}
+                            <td>
+                                <div class="week-box">
+                                    <label for="week-{{ machine }}" class="form-label mb-0">Week:</label>
+                                    <input type="number" min="1" max="53" class="week-input" id="week-{{ machine }}" data-machine="{{ machine }}">
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <button id="print-pdf-btn" class="btn btn-primary mt-2">Print as PDF</button>
+        </div>
+    </div>
+    <div class="footer">
+        &copy; 2025 Tekmak Company. All rights reserved.
+    </div>
+    <!-- History Modal -->
+    <div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="historyModalLabel">Task Assignment History</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-history-modal"></button>
+          </div>
+          <div class="modal-body">
+            <button id="print-history-pdf-btn" class="btn btn-primary mb-2">Print as PDF</button>
+            <table class="table table-striped" id="history-table">
+                <thead>
+                    <tr>
+                        <th>Week</th>
+                        <th>Machine</th>
+                        <th>Task</th>
+                        <th>Days Assigned</th>
+                        <th>Timestamp</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filled by JS -->
+                </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+    // Date calculation for week input, ISO week (Monday = 1)
+    function getWeekDates(year, week) {
+        // Always return Monday to Saturday
+        const simple = new Date(year, 0, 4 + (week - 1) * 7); // Jan 4th is always in week 1
+        const dayOfWeek = simple.getDay(); // 0 (Sun) - 6 (Sat)
+        const monday = new Date(simple);
+        monday.setDate(simple.getDate() - ((dayOfWeek + 6) % 7)); // Move to Monday
+        let dates = [];
+        for (let i = 0; i < 6; i++) { // Monday to Saturday
+            let d = new Date(monday);
+            d.setDate(monday.getDate() + i);
+            dates.push(d.toISOString().slice(0, 10));
+        }
+        return dates;
+    }
+    // Week input: assign correct dates
+    function updateWeekDates(week, machine) {
+        if (week >= 1 && week <= 53) {
+            const dates = getWeekDates(2025, week);
+            const dayNames = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+            dayNames.forEach((day, idx) => {
+                document.getElementById('date-' + machine + '-' + day).textContent = 'Date: ' + dates[idx];
+            });
+        } else {
+            const dayNames = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+            dayNames.forEach(day => {
+                document.getElementById('date-' + machine + '-' + day).textContent = '';
+            });
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        // Week input change
+        document.querySelectorAll('.week-input').forEach(input => {
+            input.addEventListener('change', function() {
+                updateWeekDates(parseInt(this.value), this.dataset.machine);
+            });
+        });
+        // Profile dropdown actions
+        document.getElementById('logout-btn').onclick = function() {
+            fetch('/logout', {method: 'POST'}).then(() => window.location.href = '/login');
+        };
+        document.getElementById('history-link').onclick = function(e) {
+            e.preventDefault();
+            loadHistory();
+            const modal = new bootstrap.Modal(document.getElementById('historyModal'));
+            modal.show();
+        };
+        document.querySelector('.dropdown-item[href="#"]').onclick = function(e) {
+            e.preventDefault();
+            // Profile action: show profile modal or page (implement as needed)
+            alert('Profile details coming soon!');
+        };
+
+        // Search week: fetch and show assignments for that week
+        document.getElementById('search-week').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const week = parseInt(this.value);
+                if (!week || week < 1 || week > 53) {
+                    alert('Please enter a valid week number (1-53).');
+                    return;
+                }
+                fetch('/api/assignments/' + week)
+                  .then(res => res.json())
+                  .then(data => {
+                      // Clear table
+                      document.querySelectorAll('#week-assignment-table tbody tr').forEach(tr => {
+                          tr.querySelectorAll('td[data-day]').forEach(td => {
+                              td.innerHTML = '<span class="cell-date"></span>';
+                          });
+                      });
+                      // Fill with searched data
+                      data.forEach(row => {
+                          const tr = document.querySelector(`tr[data-machine="${row.machine}"]`);
+                          if (tr) {
+                              row.days_assigned.forEach(day => {
+                                  const td = tr.querySelector(`td[data-day="${day}"]`);
+                                  if (td) {
+                                      td.innerHTML = `<span class="cell-date">Date: </span><div>${row.task}</div>`;
+                                  }
+                              });
+                          }
+                      });
+                  });
+            }
+        });
+
+        // History modal: fetch and render history
+        async function loadHistory() {
+            const res = await fetch('/api/history');
+            const data = await res.json();
+            const tbody = document.querySelector('#history-table tbody');
+            tbody.innerHTML = '';
+            let weekSet = new Set();
+            data.forEach(entry => {
+                weekSet.add(entry.week);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${entry.week}</td>
+                    <td>${entry.machine}</td>
+                    <td>${entry.task}</td>
+                    <td>${entry.days_assigned.join(', ')}</td>
+                    <td><span style="white-space:pre;">${entry.timestamp.replace(' ', '  ')}</span></td>
+                    <td>
+                        <button class="btn btn-danger btn-sm delete-history-btn" data-id="${entry._id}">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            // Add delete week buttons
+            weekSet.forEach(week => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline-danger btn-sm mb-1';
+                btn.textContent = `Delete Week ${week}`;
+                btn.onclick = async function() {
+                    if (confirm('Delete all history for week ' + week + '?')) {
+                        await fetch('/api/history/delete_week/' + week, {method: 'DELETE'});
+                        loadHistory();
+                    }
+                };
+                tbody.prepend(document.createElement('tr')).appendChild(document.createElement('td')).appendChild(btn);
+            });
+            // Attach delete handlers
+            document.querySelectorAll('.delete-history-btn').forEach(btn => {
+                btn.onclick = async function() {
+                    if (confirm('Delete this history entry?')) {
+                        await fetch('/api/history/' + btn.dataset.id, {method: 'DELETE'});
+                        loadHistory();
+                    }
+                };
+            });
+            // Print as PDF
+            document.getElementById('print-history-pdf-btn').onclick = function() {
+                const week = prompt('Enter week number to print as PDF:');
+                if (week && !isNaN(week)) {
+                    window.open('/api/history/print/' + week, '_blank');
+                }
+            };
+        }
+    });
+</script>
+<select id="weekSelect">
+  {% for w in range(1, 53) %}
+  <option value="{{ w }}">Week {{ w }}</option>
+  {% endfor %}
+</select>
+
+<div id="dateDisplay"></div>
+
+<script>
+document.getElementById("weekSelect").addEventListener("change", () => {
+    const week = document.getElementById("weekSelect").value;
+    fetch(`/get_week_dates/${week}`)
+      .then(res => res.json())
+      .then(data => {
+          document.getElementById("dateDisplay").innerHTML =
+              `<strong>Week ${data.week}</strong>: ${data.dates.join(", ")}`;
+      });
+});
+</script>
+</body>
+</html>

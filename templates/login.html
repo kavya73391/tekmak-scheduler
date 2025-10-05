@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Tekmak Scheduler</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <style>
+        body { background: #f6f8fa; }
+        .login-card { max-width: 400px; margin: 80px auto; border-radius: 16px; box-shadow: 0 2px 12px #0002; }
+        .header, .footer { background: #35424a; color: #fff; text-align: center; padding: 16px 0; }
+        .footer { position: fixed; bottom: 0; width: 100%; }
+        .empty-bar { height: 32px; margin-bottom: 12px; }
+        .toggle-pass { cursor: pointer; position: absolute; right: 15px; top: 10px; color: #555; }
+        .password-wrapper { position: relative; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h3>Tekmak Scheduler</h3>
+    </div>
+
+    <div class="card login-card p-4">
+        <form method="post" action="/login">
+            {% if error %}
+            <div class="alert alert-danger empty-bar" id="login-status">{{ error }}</div>
+            {% else %}
+            <div class="empty-bar" id="login-status"></div>
+            {% endif %}
+
+            <input type="email" name="email" class="form-control mb-3" placeholder="Email" required value="{{ email or '' }}">
+
+            <div class="password-wrapper mb-3">
+                <input type="password" name="password" class="form-control" id="password" placeholder="Password" required>
+                <span class="toggle-pass" onclick="togglePassword()">👁️</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Tekmak Company. All rights reserved.
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passField = document.getElementById("password");
+            passField.type = passField.type === "password" ? "text" : "password";
+        }
+    </script>
+</body>
+</html>

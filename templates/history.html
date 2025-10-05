@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Task History</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Task Assignment History</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Week</th>
+                    <th>Machine</th>
+                    <th>Task</th>
+                    <th>Days Assigned</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in history %}
+                <tr>
+                    <td>{{ record.week }}</td>
+                    <td>{{ record.machine }}</td>
+                    <td>{{ record.task }}</td>
+                    <td>{{ record.days_assigned | join(', ') }}</td>
+                    <td>{{ record.timestamp }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No history found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a href="{{ url_for('index') }}" class="btn">⬅ Back to Scheduler</a>
+            <button id="clear-btn" class="btn danger">🗑 Clear All</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("clear-btn").addEventListener("click", () => {
+            if (confirm("Are you sure you want to clear all history?")) {
+                fetch("/clear_history", { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === "success") {
+                        alert("History cleared successfully!");
+                        location.reload();
+                    } else {
+                        alert("Failed to clear history.");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
